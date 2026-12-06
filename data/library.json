@@ -1,1145 +1,721 @@
 {
   "courses": {},
   "folders": {
-    "6ad5fa95308a95d039c38735::[]": {
+    "123::[]": {
       "state": 200,
-      "msg": "Folder retrieved successfully",
+      "msg": "Parmar content loaded",
       "data": {
         "path": [],
         "folders": [
           {
-            "name": "Reasoning",
-            "videos": 17,
+            "id": "68",
+            "name": "STRATEGY",
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/subject/2022-08-08-0.20051283924907715.png",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
+            "position": -2
+          },
+          {
+            "id": "152",
+            "name": "LATEST PATTERN 2026",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-16-0_7381290487141894.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": -1
+          },
+          {
+            "id": "56",
+            "name": "VOCAB",
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-10-15-0_03341986752813342.jpg",
+            "videos": 0,
+            "pdfs": 0,
             "position": 0
           },
           {
-            "name": "Hindi",
-            "videos": 12,
+            "id": "134",
+            "name": "REASONING (OLD)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-15-0_24433205681014136.png",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
+            "position": 0
+          },
+          {
+            "id": "138",
+            "name": "EDITORIAL SERIES",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-19-0_38334677117944793.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "140",
+            "name": "ENGLISH (CGL MAINS 2026)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-28-0_08889576337101646.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "150",
+            "name": "MOCKS 2026",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-13-0_9879837546049346.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "153",
+            "name": "PRACTICE WORKSHEET (2026 CGL MAINS)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-19-0_3232498039749161.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "154",
+            "name": "ENGLISH (OLD CONTENT)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-28-0_34843090613027183.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "132",
+            "name": "MATHEMATICS (REVISION VOD)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-14-0_8208713615522218.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0.1
+          },
+          {
+            "id": "148",
+            "name": "BLITZ MOCK TEST 2026",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-13-0_9857245224924297.png",
+            "videos": 0,
+            "pdfs": 0,
             "position": 1
           },
           {
-            "name": "Current Affairs",
-            "videos": 7,
+            "id": "127",
+            "name": "GENERAL KNOWLEDGE (NEW BATCH)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-05-0_876685249016799.jpg",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
             "position": 2
           },
           {
-            "name": "Special Topics",
-            "videos": 14,
+            "id": "149",
+            "name": "PTS 2026 SOLUTION PDF",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-13-0_9084844732359989.png",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
+            "position": 2
+          },
+          {
+            "id": "41",
+            "name": "COMPUTER",
+            "image": "https://appxcontent.kaxa.in/subject/2024-11-18-0.40223539849730816.jpg",
+            "videos": 0,
+            "pdfs": 0,
             "position": 3
           },
           {
-            "name": "Maths",
-            "videos": 21,
-            "pdfs": 3,
-            "locked": false,
+            "id": "133",
+            "name": "TIER 2 MOCK TEST (OLD)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-10-14-0_7342253021527165.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "119",
+            "name": "GK + GENERAL SCIENCE (4.0 BATCH)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-09-14-0_23903504738006442.jpg",
+            "videos": 0,
+            "pdfs": 0,
             "position": 4
-          },
-          {
-            "name": "English",
-            "videos": 10,
-            "pdfs": 0,
-            "locked": false,
-            "position": 5
-          },
-          {
-            "name": "GK/GS",
-            "videos": 72,
-            "pdfs": 0,
-            "locked": false,
-            "position": 6
           }
         ],
         "classes": [],
         "pdfs": []
       }
     },
-    "6ad5fa95308a95d039c38735::[\"Hindi\"]": {
+    "123::[\"132::MATHEMATICS (REVISION VOD)\"]": {
       "state": 200,
-      "msg": "Folder retrieved successfully",
+      "msg": "Parmar content loaded",
       "data": {
         "path": [
-          "Hindi"
+          "132::MATHEMATICS (REVISION VOD)"
+        ],
+        "folders": [
+          {
+            "id": "231",
+            "name": "QRP FOR TIER 2",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-04-15-0_8676346648215872.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "232",
+            "name": "Notes for Tier 2",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-04-15-0_8546960752032283.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0.3
+          },
+          {
+            "id": "227",
+            "name": "CALCULATIONS BOOSTER",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5730306580144767.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0.9
+          },
+          {
+            "id": "20",
+            "name": "PERCENTAGE",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_3430846966186547.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "53",
+            "name": "RATIO AND PROPORTION",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_49762264938606915.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9
+          },
+          {
+            "id": "210",
+            "name": "SIMPLE INTEREST",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_7721834628656312.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.1
+          },
+          {
+            "id": "228",
+            "name": "COMPOUND INTEREST",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_8105325343720475.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.2
+          },
+          {
+            "id": "229",
+            "name": "INSTALLMENT",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_40905047509807735.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.3
+          },
+          {
+            "id": "209",
+            "name": "PROFIT & LOSS",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_9442864636159211.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.4
+          },
+          {
+            "id": "230",
+            "name": "DISCOUNT",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_7442398841196681.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.5
+          },
+          {
+            "id": "212",
+            "name": "PARTNERSHIP",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_6192193408850967.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.51
+          },
+          {
+            "id": "79",
+            "name": "NUMBER SYSTEM",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_43828962806357097.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.52
+          },
+          {
+            "id": "216",
+            "name": "HCF & LCM",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-23-0_7237482951693209.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.53
+          },
+          {
+            "id": "58",
+            "name": "AVERAGE",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5634761042004857.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.55
+          },
+          {
+            "id": "214",
+            "name": "MIXTURE & ALLIGATION",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5206366041866937.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.56
+          },
+          {
+            "id": "215",
+            "name": "TIME & WORK (PIPE & CISTERN)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_07435401593281421.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.57
+          },
+          {
+            "id": "213",
+            "name": "TIME & DISTANCE",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_44850043435702724.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.58
+          },
+          {
+            "id": "222",
+            "name": "DATA INTERPRETATION",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_4240758866698201.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.6
+          },
+          {
+            "id": "217",
+            "name": "ALGEBRA",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_4912818130438249.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.62
+          },
+          {
+            "id": "218",
+            "name": "EQUATIONS",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_6777860774866735.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.64
+          },
+          {
+            "id": "84",
+            "name": "SURDS AND INDICES",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_3303050469311207.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.66
+          },
+          {
+            "id": "3",
+            "name": "SIMPLIFICATION",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_7449068903484175.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.68
+          },
+          {
+            "id": "219",
+            "name": "PLANE GEOMETRY",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_16773684128675193.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.69
+          },
+          {
+            "id": "225",
+            "name": "MENSURATION 3D",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_16128751063675184.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.71
+          },
+          {
+            "id": "220",
+            "name": "MENSURATION 2D",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_08934453892103911.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.73
+          },
+          {
+            "id": "6",
+            "name": "TRIGONOMETRY",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_1369964341882174.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.77
+          },
+          {
+            "id": "221",
+            "name": "HEIGHT & DISTANCE",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5784932244117889.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.78
+          },
+          {
+            "id": "223",
+            "name": "COORDINATE GEOMETRY",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_06498200016513744.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.8
+          },
+          {
+            "id": "234",
+            "name": "AP, GP, HP",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5331024059413032.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.84
+          },
+          {
+            "id": "224",
+            "name": "STATISTICS",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_5659135916958538.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.86
+          },
+          {
+            "id": "233",
+            "name": "PERMUTATION & COMBINATION",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_38556498209174184.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.88
+          },
+          {
+            "id": "96",
+            "name": "PROBABILITY",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_7897387426223488.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 9.9
+          },
+          {
+            "id": "237",
+            "name": "NEW CONCEPTS BY EDUQUITY",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-07-25-0_38181663049879955.jpg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 50
+          },
+          {
+            "id": "296",
+            "name": "QUICK REVISION VIDEOS 2026",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-11-02-0_5935194727280391.png",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 10000
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "123::[\"132::MATHEMATICS (REVISION VOD)\",\"20::PERCENTAGE\"]": {
+      "state": 200,
+      "msg": "Parmar content loaded",
+      "data": {
+        "path": [
+          "132::MATHEMATICS (REVISION VOD)",
+          "20::PERCENTAGE"
         ],
         "folders": [],
         "classes": [
           {
-            "_id": "6ad5fa95308a95d039c38748",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 18,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.319Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38748",
-            "status": 1,
-            "startDate": "2026-09-21T06:30:00.000Z",
-            "endDate": "2026-09-21T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2067ca3d5e866aea7e2f1",
-                "_id": "6ad2067ca3d5e866aea7e2f1",
-                "title": "लिंग (Practice Set 01)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:11:56.730Z",
-                "updatedAt": "2026-10-16T11:11:56.730Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3907790
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:51:59.518Z",
-            "classUpdatedAt": "2026-12-05T04:17:31.803Z",
-            "classId": "6acec41f8752d955968be238",
-            "title": "लिंग (Practice Set 01)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3114,
+            "classId": "35858",
+            "_id": "35858",
+            "courseClassId": "35858",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "01. Percentage Class 01",
+            "teacherName": "06-02-2023 at 01:10 pm",
+            "duration": 3013,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4447289-1789976208-4572f98bea.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 29,
-            "uniqueViewCount": 19,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2023-02-06-0.28703873979468586.png",
+            "classPdf": [],
             "position": 0
           },
           {
-            "_id": "6ad5fa95308a95d039c38749",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 19,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38749",
-            "status": 1,
-            "startDate": "2026-09-22T06:30:00.000Z",
-            "endDate": "2026-09-22T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2067ea3d5e866aea7e2f4",
-                "_id": "6ad2067ea3d5e866aea7e2f4",
-                "title": "संधि (Practice Set 02)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:11:58.573Z",
-                "updatedAt": "2026-10-16T11:11:58.573Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2796428
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:02.161Z",
-            "classUpdatedAt": "2026-12-05T06:50:38.840Z",
-            "classId": "6acec4228752d955968be23f",
-            "title": "संधि (Practice Set 02)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3147,
+            "classId": "35859",
+            "_id": "35859",
+            "courseClassId": "35859",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "Percentage speed building test",
+            "teacherName": "11-08-2022 at 07:12 am",
+            "duration": 0,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4454887-1790062250-8d1fb693c1.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 14,
-            "uniqueViewCount": 10,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
-            "position": 1
-          },
-          {
-            "_id": "6ad5fa95308a95d039c3874a",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 20,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874a",
-            "status": 1,
-            "startDate": "2026-09-23T06:30:00.000Z",
-            "endDate": "2026-09-23T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20680a3d5e866aea7e2f7",
-                "_id": "6ad20680a3d5e866aea7e2f7",
-                "title": "संधि (Practice Set 03)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:00.706Z",
-                "updatedAt": "2026-10-16T11:12:00.706Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2967633
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:04.800Z",
-            "classUpdatedAt": "2026-12-05T04:18:09.034Z",
-            "classId": "6acec4248752d955968be246",
-            "title": "संधि (Practice Set 03)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2554,
-            "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4462971-1790149819-73b9bbd05d.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 8,
-            "uniqueViewCount": 5,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2022-08-11-0.5791574978288541.png",
+            "classPdf": [],
             "position": 2
           },
           {
-            "_id": "6ad5fa95308a95d039c3874b",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 21,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874b",
-            "status": 1,
-            "startDate": "2026-09-24T06:30:00.000Z",
-            "endDate": "2026-09-24T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20682a3d5e866aea7e2fa",
-                "_id": "6ad20682a3d5e866aea7e2fa",
-                "title": "वर्तनी (Practice Set 04)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:02.510Z",
-                "updatedAt": "2026-10-16T11:12:02.510Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3977375
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:07.447Z",
-            "classUpdatedAt": "2026-12-05T04:18:26.489Z",
-            "classId": "6acec4278752d955968be24d",
-            "title": "वर्तनी (Practice Set 04)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3023,
+            "classId": "35860",
+            "_id": "35860",
+            "courseClassId": "35860",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "Percentage concept building test 1",
+            "teacherName": "11-08-2022 at 07:18 am",
+            "duration": 0,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4471165-1790235217-1473eefe43.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 5,
-            "uniqueViewCount": 3,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2022-08-11-0.009216461210535654.png",
+            "classPdf": [],
             "position": 3
           },
           {
-            "_id": "6ad5fa95308a95d039c3874c",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 22,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874c",
-            "status": 1,
-            "startDate": "2026-09-25T06:30:00.000Z",
-            "endDate": "2026-09-25T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20684a3d5e866aea7e2fd",
-                "_id": "6ad20684a3d5e866aea7e2fd",
-                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:04.655Z",
-                "updatedAt": "2026-10-16T11:12:04.655Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6499572
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:10.073Z",
-            "classUpdatedAt": "2026-12-05T01:26:38.955Z",
-            "classId": "6acec42a8752d955968be254",
-            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2950,
+            "classId": "35861",
+            "_id": "35861",
+            "courseClassId": "35861",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "02. Percentage Class 02 Part 1",
+            "teacherName": "07-02-2023 at 03:40 pm",
+            "duration": 6072,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4478906-1790321440-26c899815d.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 2,
-            "uniqueViewCount": 2,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2023-02-08-0.655206910850771.png",
+            "classPdf": [],
             "position": 4
           },
           {
-            "_id": "6ad5fa95308a95d039c3874d",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 23,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874d",
-            "status": 1,
-            "startDate": "2026-09-26T12:30:00.000Z",
-            "endDate": "2026-09-26T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20686a3d5e866aea7e300",
-                "_id": "6ad20686a3d5e866aea7e300",
-                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:06.432Z",
-                "updatedAt": "2026-10-16T11:12:06.432Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6371242
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:12.809Z",
-            "classUpdatedAt": "2026-12-02T11:17:10.291Z",
-            "classId": "6acec42c8752d955968be25b",
-            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1977,
+            "classId": "35862",
+            "_id": "35862",
+            "courseClassId": "35862",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "02. Percentage Class 02 Part 2",
+            "teacherName": "07-02-2023 at 03:47 pm",
+            "duration": 1320,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4487949-1790428739-258aad8324.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2023-02-08-0.28025321794182534.png",
+            "classPdf": [],
             "position": 5
           },
           {
-            "_id": "6ad5fa95308a95d039c3874e",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 24,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874e",
-            "status": 1,
-            "startDate": "2026-09-28T06:30:00.000Z",
-            "endDate": "2026-09-28T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20687a3d5e866aea7e303",
-                "_id": "6ad20687a3d5e866aea7e303",
-                "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:07.617Z",
-                "updatedAt": "2026-10-16T11:12:07.617Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2214172
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:14.044Z",
-            "classUpdatedAt": "2026-10-14T11:05:16.349Z",
-            "classId": "6acec42e8752d955968be262",
-            "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2595,
+            "classId": "35863",
+            "_id": "35863",
+            "courseClassId": "35863",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "03. Percentage Class 03",
+            "teacherName": "08-02-2023 at 07:18 am",
+            "duration": 5273,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4494516-1790580104-f540e78219.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 0,
-            "uniqueViewCount": 0,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2023-02-08-0.013752782546223807.png",
+            "classPdf": [],
             "position": 6
           },
           {
-            "_id": "6ad5fa95308a95d039c3874f",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 25,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874f",
-            "status": 1,
-            "startDate": "2026-09-29T06:30:00.000Z",
-            "endDate": "2026-09-29T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068aa3d5e866aea7e306",
-                "_id": "6ad2068aa3d5e866aea7e306",
-                "title": "पर्यायवाची (Practice set 08)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:10.225Z",
-                "updatedAt": "2026-10-16T11:12:10.225Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3055185
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:16.818Z",
-            "classUpdatedAt": "2026-10-14T11:05:17.044Z",
-            "classId": "6acec4308752d955968be269",
-            "title": "पर्यायवाची (Practice set 08)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2771,
+            "classId": "35864",
+            "_id": "35864",
+            "courseClassId": "35864",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "04. Percentage Class 04",
+            "teacherName": "08-02-2023 at 12:19 pm",
+            "duration": 3897,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4502054-1790667043-1a5f560de5.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 0,
-            "uniqueViewCount": 0,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-wsb-gcp-mcdn.akamai.net.in/paid_course3/2023-02-08-0.37524494664061736.png",
+            "classPdf": [],
             "position": 7
           },
           {
-            "_id": "6ad5fa95308a95d039c38750",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 26,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38750",
-            "status": 1,
-            "startDate": "2026-09-30T06:30:00.000Z",
-            "endDate": "2026-09-30T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068ba3d5e866aea7e309",
-                "_id": "6ad2068ba3d5e866aea7e309",
-                "title": "रचना एवं रचनाकार (Practice set 09)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:11.298Z",
-                "updatedAt": "2026-10-16T11:12:11.298Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 1665206
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:18.122Z",
-            "classUpdatedAt": "2026-12-03T09:26:24.118Z",
-            "classId": "6acec4328752d955968be270",
-            "title": "रचना एवं रचनाकार (Practice set 09)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1732,
+            "classId": "35865",
+            "_id": "35865",
+            "courseClassId": "35865",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "05.  Percentage class 05",
+            "teacherName": "06-12-2025 at 04:55 pm",
+            "duration": 3244,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4509925-1790752193.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 4,
-            "uniqueViewCount": 3,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-12-06-0_09422436435103165.png",
+            "classPdf": [],
             "position": 8
           },
           {
-            "_id": "6ad5fa95308a95d039c38751",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 27,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38751",
-            "status": 1,
-            "startDate": "2026-10-02T06:30:00.000Z",
-            "endDate": "2026-10-02T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068ea3d5e866aea7e30c",
-                "_id": "6ad2068ea3d5e866aea7e30c",
-                "title": "रचना एवं रचनाकार (Practice set 10)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:14.043Z",
-                "updatedAt": "2026-10-16T11:12:14.043Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 5449759
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:19.255Z",
-            "classUpdatedAt": "2026-12-02T12:26:31.644Z",
-            "classId": "6acec4338752d955968be277",
-            "title": "रचना एवं रचनाकार (Practice set 10)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2075,
+            "classId": "35866",
+            "_id": "35866",
+            "courseClassId": "35866",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "06. Optional Percentage Extra practice Part 1",
+            "teacherName": "08-12-2025 at 12:29 pm",
+            "duration": 3545,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4525030-1790925525.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 2,
-            "uniqueViewCount": 2,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-12-08-0_635848316887605.png",
+            "classPdf": [],
             "position": 9
           },
           {
-            "_id": "6ad5fa95308a95d039c38752",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 28,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38752",
-            "status": 1,
-            "startDate": "2026-10-05T06:30:00.000Z",
-            "endDate": "2026-10-05T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068fa3d5e866aea7e30f",
-                "_id": "6ad2068fa3d5e866aea7e30f",
-                "title": "गद्यांश (Practice set 11)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:15.907Z",
-                "updatedAt": "2026-10-16T11:12:15.907Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 9262500
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:20.348Z",
-            "classUpdatedAt": "2026-12-02T12:26:34.157Z",
-            "classId": "6acec4348752d955968be27e",
-            "title": "गद्यांश (Practice set 11)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1815,
+            "classId": "35867",
+            "_id": "35867",
+            "courseClassId": "35867",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "title": "07. Optional Percentage Extra practice Part 2",
+            "teacherName": "09-12-2025 at 03:57 pm",
+            "duration": 2186,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4541169-1791184549.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-12-09-0_5819443751582983.png",
+            "classPdf": [],
             "position": 10
-          },
-          {
-            "_id": "6ad5fa95308a95d039c38753",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 29,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38753",
-            "status": 1,
-            "startDate": "2026-10-08T06:30:00.000Z",
-            "endDate": "2026-10-08T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20691a3d5e866aea7e312",
-                "_id": "6ad20691a3d5e866aea7e312",
-                "title": "सभी टॉपिक का निचोड़",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:17.694Z",
-                "updatedAt": "2026-10-16T11:12:17.694Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6867511
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:21.497Z",
-            "classUpdatedAt": "2026-11-30T07:52:52.704Z",
-            "classId": "6acec4358752d955968be285",
-            "title": "सभी टॉपिक का निचोड़",
-            "teacherName": "Vidyagram Team",
-            "duration": 1680,
-            "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4564321-1791443572.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
-            "position": 11
           }
         ],
-        "pdfs": []
-      }
-    },
-    "6ad5f95b308a95d039c2c960::[]": {
-      "state": 200,
-      "msg": "Folder retrieved successfully",
-      "data": {
-        "path": [],
-        "folders": [
+        "pdfs": [
           {
-            "name": "MATHEMATICS",
-            "videos": 428,
-            "pdfs": 174,
-            "locked": true,
-            "position": 0,
-            "image": "https://hranker-server-v2.b-cdn.net/781/course-outline/1429f59aa01238a7481bef010a1ea730.jpeg"
+            "id": "35868",
+            "_id": "35868",
+            "title": "Percentage",
+            "course_id": "125",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "teacherName": "08-02-2023 at 11:43 AM",
+            "url": "",
+            "position": 1
           }
-        ],
-        "classes": [],
-        "pdfs": []
+        ]
       }
     }
   },
   "classes": {},
   "pdfs": {},
+  "meta": {
+    "35858": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35859": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35860": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35861": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35862": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35863": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35864": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35865": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35866": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35867": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "35868": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35858": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35868": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35859": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35860": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35861": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35862": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35863": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35864": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35865": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35866": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    },
+    "123::35867": {
+      "realCourseId": "125",
+      "ytFlag": 0,
+      "folderWise": 0
+    }
+  },
   "keys": {
     "activeDeviceId": "",
     "verifiedKeys": {},

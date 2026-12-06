@@ -15,10 +15,10 @@ const DATA_DIR = path.join(__dirname, 'data');
 const LOCAL_BATCHES_FILE = path.join(DATA_DIR, 'batches.json');
 const LOCAL_LIBRARY_FILE = path.join(DATA_DIR, 'library.json');
 
-const VD_BATCHES_URL =
-  process.env.VD_BATCHES_URL || 'https://lbhub8978.github.io/batches/vd.json';
-const VD_FOLDER_API =
-  process.env.VD_FOLDER_API || 'https://lbhubrwa.vercel.app/api/vd';
+const PARMAR_BATCHES_URL =
+  process.env.PARMAR_BATCHES_URL ||
+  process.env.VD_BATCHES_URL ||
+  'https://lbhub8978.github.io/batches/parmar.json';
 const LB_BACKENDS = (
   process.env.LB_BACKEND_URLS ||
   'https://lb-backend-ef81fa5a5e0c.herokuapp.com,https://lbhubackend.vercel.app'
@@ -62,6 +62,7 @@ function readLibrary() {
     folders: {},
     classes: {},
     pdfs: {},
+    meta: {},
     keys: { activeDeviceId: '', verifiedKeys: {}, verifiedDevices: {} },
   };
   try {
@@ -76,6 +77,7 @@ function readLibrary() {
       folders: parsed?.folders && typeof parsed.folders === 'object' ? parsed.folders : {},
       classes: parsed?.classes && typeof parsed.classes === 'object' ? parsed.classes : {},
       pdfs: parsed?.pdfs && typeof parsed.pdfs === 'object' ? parsed.pdfs : {},
+      meta: parsed?.meta && typeof parsed.meta === 'object' ? parsed.meta : {},
       keys: {
         activeDeviceId: typeof rawKeys.activeDeviceId === 'string' ? rawKeys.activeDeviceId : '',
         verifiedKeys:
@@ -171,9 +173,13 @@ function extractClassMediaItem(raw) {
   return item;
 }
 
+function isHttpUrl(v) {
+  return typeof v === 'string' && /^https?:\/\//i.test(v.trim());
+}
+
 function hasPlayableMedia(item) {
   if (!item || typeof item !== 'object') return false;
-  const strFields = [
+  const urlFields = [
     item.download_link,
     item.url,
     item.video_url,
@@ -185,36 +191,62 @@ function hasPlayableMedia(item) {
     item.playbackUrl,
     item.class_link,
     item.link,
-    item.video_id,
-    item.youtube_id,
-    item.yt_id,
     item.pdf_link,
+    item.pdf_link2,
     item.pdfUrl,
     item.pdf_url,
+    item.file_link,
+    item.fileLink,
+    item.file_url,
+    item.fileUrl,
   ];
-  if (strFields.some((v) => typeof v === 'string' && v.trim().length > 0)) return true;
-  if (Array.isArray(item.qualities) && item.qualities.some((q) => q && q.url)) return true;
-  if (Array.isArray(item.mp4Recordings) && item.mp4Recordings.length > 0) return true;
-  if (item.download_links && typeof item.download_links === 'object' && Object.keys(item.download_links).length > 0) return true;
-  if (Array.isArray(item.class_pdfs) && item.class_pdfs.some((p) => p && p.url)) return true;
+  if (urlFields.some(isHttpUrl)) return true;
+  if (
+    [item.video_id, item.youtube_id, item.yt_id].some(
+      (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{6,}$/.test(v.trim())
+    )
+  ) {
+    return true;
+  }
+  if (Array.isArray(item.qualities) && item.qualities.some((q) => q && isHttpUrl(q.url))) return true;
+  if (
+    Array.isArray(item.mp4Recordings) &&
+    item.mp4Recordings.some((r) => isHttpUrl(typeof r === 'string' ? r : r?.url || r?.link || r?.video_url || r?.recording_url))
+  ) {
+    return true;
+  }
+  if (
+    item.download_links &&
+    typeof item.download_links === 'object' &&
+    !Array.isArray(item.download_links) &&
+    Object.values(item.download_links).some(isHttpUrl)
+  ) {
+    return true;
+  }
+  if (Array.isArray(item.class_pdfs) && item.class_pdfs.some((p) => p && isHttpUrl(p.url))) return true;
   return false;
 }
 
 function extractPdfUrl(item) {
   if (!item || typeof item !== 'object') return '';
-  return (
-    item.pdf_link ||
-    item.pdfUrl ||
-    item.pdf_url ||
-    item.file_url ||
-    item.fileUrl ||
-    item.signedUrl ||
-    item.downloadUrl ||
-    item.download_url ||
-    item.download_link ||
-    item.url ||
-    ''
-  );
+  const cands = [
+    item.pdf_link,
+    item.pdfUrl,
+    item.pdf_url,
+    item.file_url,
+    item.fileUrl,
+    item.signedUrl,
+    item.downloadUrl,
+    item.download_url,
+    item.download_link,
+    item.file_link,
+    item.fileLink,
+    item.url,
+  ];
+  for (const c of cands) {
+    if (isHttpUrl(c)) return c.trim();
+  }
+  return '';
 }
 
 const STRIP_DEVICE_KEYS = new Set([
@@ -294,7 +326,7 @@ async function fetchBackendWithVerifiedSession(apiPath, clientDeviceId, library)
   if (clientDeviceId) candidates.push(clientDeviceId);
   const savedActive = library?.keys?.activeDeviceId || '';
   if (savedActive && savedActive !== clientDeviceId) candidates.push(savedActive);
-  if (!candidates.length) candidates.push('');
+  if (!candidates.length) candidates.push('device-parmar-0000000000000000');
 
   let lastResp = null;
   for (const candId of candidates) {
@@ -372,42 +404,54 @@ app.get('/favicon.ico', (_req, res) =>
 );
 
 // Browser Access Key Verification (per-browser lock for batches)
-const VALID_ACCESS_KEYS = new Set([
-  'L2R STUDY - K9Q2-P4M8-V3L6', 'L2R STUDY - Z2W1-N9X4-C7B5', 'L2R STUDY - M6V8-L1K3-Q5P7', 'L2R STUDY - P8C2-X4N9-Z5H7',
-  'L2R STUDY - V9L3-Q2M1-P6W8', 'L2R STUDY - C4Z5-B3H9-X2K6', 'L2R STUDY - M5Q7-W8V1-L4N9', 'L2R STUDY - K1H3-P6C5-Z8V2',
-  'L2R STUDY - W8L9-N3X4-Q7K1', 'L2R STUDY - C2P1-V5H9-Z6B3', 'L2R STUDY - X6N4-Q8W3-P1L7', 'L2R STUDY - Z5V8-L2K6-C9M1',
-  'L2R STUDY - W1C3-N4X8-V2Q9', 'L2R STUDY - K7M5-P9L1-H4W6', 'L2R STUDY - V4X2-Q6N8-Z3P5', 'L2R STUDY - P9W1-K5H7-M2V8',
-  'L2R STUDY - Z8C3-X1V9-Q6K2', 'L2R STUDY - M2L6-P4H3-N7X5', 'L2R STUDY - Q5V7-Z8W4-C1P9', 'L2R STUDY - X3N8-K1M2-V5L6',
-  'L2R STUDY - P6L1-V9N3-Q5K7', 'L2R STUDY - W7H8-M2Z4-P1X9', 'L2R STUDY - K4Q5-L8N1-C3W7', 'L2R STUDY - Z9M6-X5V2-H8K4',
-  'L2R STUDY - Q1W3-P7C9-V2L8', 'L2R STUDY - H5X8-N3M6-Z1P4', 'L2R STUDY - V8K7-Q4W1-C6N5', 'L2R STUDY - P2C3-X9V5-M8H1',
-  'L2R STUDY - Z6N1-K7L9-Q3P2', 'L2R STUDY - W1X4-H2C6-V7K3', 'L2R STUDY - Q9M3-P5N8-Z4L6', 'L2R STUDY - K2V7-W3X1-C9P8',
-  'L2R STUDY - L6C1-N8Z5-V2W4', 'L2R STUDY - M3K8-Q1P7-X6H2', 'L2R STUDY - V5N9-L4W2-K7Q8', 'L2R STUDY - P1H4-Z9M6-V3L1',
-  'L2R STUDY - K8Q6-N2X3-C4P9', 'L2R STUDY - V3L5-H7W1-Z8K2', 'L2R STUDY - X4C2-Q9P5-V1N7', 'L2R STUDY - Z7M9-L1W8-H5X3',
-  'L2R STUDY - K5V3-N1X7-Q4W6', 'L2R STUDY - W8C9-M6Z2-P1L5', 'L2R STUDY - X2N5-K4Q8-C3V9', 'L2R STUDY - P3M1-V7L2-Z8H6',
-  'L2R STUDY - Q6W4-H1K9-P5C7', 'L2R STUDY - Z5V8-L3X2-M4N1', 'L2R STUDY - K9P3-N8Q7-V2Z5', 'L2R STUDY - C1V6-X5H4-P9L8',
-  'L2R STUDY - V7L9-Q2W1-Z6N3', 'L2R STUDY - P4H8-M3C7-K1V2', 'L2R STUDY - N6Z1-W5X9-Q8P4', 'L2R STUDY - K2C5-V1M6-L9W3',
-  'L2R STUDY - Z8V7-X4N2-Q3K5', 'L2R STUDY - Q1W9-P6H3-C7V4', 'L2R STUDY - L5K4-N7Z8-X2P6', 'L2R STUDY - C3M2-V9Q1-H5W7',
-  'L2R STUDY - P7W8-K2L6-Z4X9', 'L2R STUDY - V4H1-Q3C5-N8M2', 'L2R STUDY - Z6X3-P1V7-K9L4', 'L2R STUDY - M9N2-W4K8-Q5P1',
-  'L2R STUDY - K7P8-V2L3-Q9N6', 'L2R STUDY - W3C2-M5Z1-P6X4', 'L2R STUDY - N6Q5-K1X7-L4V9', 'L2R STUDY - Z1M8-X9C2-H5W6',
-  'L2R STUDY - V8L4-Q3P7-N1K5', 'L2R STUDY - K2H6-W7X1-Z8V3', 'L2R STUDY - P5N3-L2V9-Q4K1', 'L2R STUDY - C4M1-V6H8-P7Z2',
-  'L2R STUDY - Q9W2-X1N5-L3C6', 'L2R STUDY - Z3V7-P8K4-M2W9', 'L2R STUDY - K6C9-V5X3-Q1P4', 'L2R STUDY - L1M8-N4Z2-W7V6',
-  'L2R STUDY - X2W5-Q7K6-C1N9', 'L2R STUDY - P9H4-Z3M5-V8L2', 'L2R STUDY - V1K7-L6W3-X4P8', 'L2R STUDY - C5N2-Q8P1-H9Z3',
-  'L2R STUDY - W4X6-K3V9-M1C7', 'L2R STUDY - Z7M2-N1L8-Q5V4', 'L2R STUDY - V3Q6-X2C4-P8N7', 'L2R STUDY - H8K1-L5Z9-V6X3',
-  'L2R STUDY - J4R2-M9K3-T1W5', 'L2R STUDY - B8Y1-N6P4-X2V7', 'L2R STUDY - D3F9-L5H8-K1Q6', 'L2R STUDY - G7C2-W4X3-P9M2',
-  'L2R STUDY - H1V6-K8L7-N3Z5', 'L2R STUDY - M5K9-P2Q4-V1W8', 'L2R STUDY - Q3N1-X6C8-L4P7', 'L2R STUDY - T9W2-H1M5-V6K3',
-  'L2R STUDY - X4B7-K9N1-P2L8', 'L2R STUDY - C1Z8-V3Q5-M4H6', 'L2R STUDY - N8P3-L1W9-K7X2', 'L2R STUDY - K2V4-M6C1-P8Q9',
-  'L2R STUDY - P5H7-X2N3-V1L4', 'L2R STUDY - W9K1-Q4Z6-M2C8', 'L2R STUDY - L3M5-V8P1-K9X7', 'L2R STUDY - V7N2-H3W4-C1K6',
-  'L2R STUDY - Z4X8-P1L9-Q5M2', 'L2R STUDY - K6C3-W2V1-N8P4', 'L2R STUDY - M1Q9-K7H5-X3L2', 'L2R STUDY - P8V4-N2Z1-W6K9',
-]);
+const RAW_ACCESS_KEYS = [
+  'L2R-STUDY-Testbook 2319', 'L2R-STUDY-Testbook 2598', 'L2R-STUDY-Testbook 1581', 'L2R-STUDY-Testbook 7315', 'L2R-STUDY-Testbook 5208',
+  'L2R-STUDY-Testbook 7709', 'L2R-STUDY-Testbook 1255', 'L2R-STUDY-Testbook 6922', 'L2R-STUDY-Testbook 4544', 'L2R-STUDY-Testbook 3975',
+  'L2R-STUDY-Testbook 7073', 'L2R-STUDY-Testbook 3018', 'L2R-STUDY-Testbook 5109', 'L2R-STUDY-Testbook 8042', 'L2R-STUDY-Testbook 3005',
+  'L2R-STUDY-Testbook 8081', 'L2R-STUDY-Testbook 1510', 'L2R-STUDY-Testbook 7751', 'L2R-STUDY-Testbook 4202', 'L2R-STUDY-Testbook 7268',
+  'L2R-STUDY-Testbook 6448', 'L2R-STUDY-Testbook 3359', 'L2R-STUDY-Testbook 9405', 'L2R-STUDY-Testbook 1161', 'L2R-STUDY-Testbook 9906',
+  'L2R-STUDY-Testbook 5460', 'L2R-STUDY-Testbook 8815', 'L2R-STUDY-Testbook 8423', 'L2R-STUDY-Testbook 1287', 'L2R-STUDY-Testbook 4319',
+  'L2R-STUDY-Testbook 6646', 'L2R-STUDY-Testbook 5892', 'L2R-STUDY-Testbook 1195', 'L2R-STUDY-Testbook 1487', 'L2R-STUDY-Testbook 4390',
+  'L2R-STUDY-Testbook 5355', 'L2R-STUDY-Testbook 6057', 'L2R-STUDY-Testbook 8402', 'L2R-STUDY-Testbook 8677', 'L2R-STUDY-Testbook 1439',
+  'L2R-STUDY-Testbook 1946', 'L2R-STUDY-Testbook 3139', 'L2R-STUDY-Testbook 9409', 'L2R-STUDY-Testbook 7245', 'L2R-STUDY-Testbook 9642',
+  'L2R-STUDY-Testbook 1374', 'L2R-STUDY-Testbook 4363', 'L2R-STUDY-Testbook 6650', 'L2R-STUDY-Testbook 2234', 'L2R-STUDY-Testbook 9618',
+  'L2R-STUDY-Testbook 9736', 'L2R-STUDY-Testbook 5265', 'L2R-STUDY-Testbook 8003', 'L2R-STUDY-Testbook 5482', 'L2R-STUDY-Testbook 2063',
+  'L2R-STUDY-Testbook 4658', 'L2R-STUDY-Testbook 5954', 'L2R-STUDY-Testbook 8490', 'L2R-STUDY-Testbook 2764', 'L2R-STUDY-Testbook 3185',
+  'L2R-STUDY-Testbook 3608', 'L2R-STUDY-Testbook 7205', 'L2R-STUDY-Testbook 9600', 'L2R-STUDY-Testbook 6865', 'L2R-STUDY-Testbook 9014',
+  'L2R-STUDY-Testbook 6435', 'L2R-STUDY-Testbook 6923', 'L2R-STUDY-Testbook 9659', 'L2R-STUDY-Testbook 7998', 'L2R-STUDY-Testbook 4556',
+  'L2R-STUDY-Testbook 5132', 'L2R-STUDY-Testbook 1718', 'L2R-STUDY-Testbook 3468', 'L2R-STUDY-Testbook 4649', 'L2R-STUDY-Testbook 2365',
+  'L2R-STUDY-Testbook 2118', 'L2R-STUDY-Testbook 3127', 'L2R-STUDY-Testbook 1167', 'L2R-STUDY-Testbook 3550', 'L2R-STUDY-Testbook 5375',
+  'L2R-STUDY-Testbook 4263', 'L2R-STUDY-Testbook 9897', 'L2R-STUDY-Testbook 9351', 'L2R-STUDY-Testbook 9379', 'L2R-STUDY-Testbook 6643',
+  'L2R-STUDY-Testbook 8180', 'L2R-STUDY-Testbook 1000', 'L2R-STUDY-Testbook 2999', 'L2R-STUDY-Testbook 3949', 'L2R-STUDY-Testbook 8543',
+  'L2R-STUDY-Testbook 5737', 'L2R-STUDY-Testbook 7882', 'L2R-STUDY-Testbook 3732', 'L2R-STUDY-Testbook 4733', 'L2R-STUDY-Testbook 2189',
+  'L2R-STUDY-Testbook 3094', 'L2R-STUDY-Testbook 6409', 'L2R-STUDY-Testbook 2824', 'L2R-STUDY-Testbook 6820', 'L2R-STUDY-Testbook 7808',
+  'L2R-STUDY-Testbook 3299', 'L2R-STUDY-Testbook 9266', 'L2R-STUDY-Testbook 5039', 'L2R-STUDY-Testbook 7505', 'L2R-STUDY-Testbook 2638',
+  'L2R-STUDY-Testbook 8094', 'L2R-STUDY-Testbook 3753', 'L2R-STUDY-Testbook 1920', 'L2R-STUDY-Testbook 8809', 'L2R-STUDY-Testbook 6804',
+  'L2R-STUDY-Testbook 7155', 'L2R-STUDY-Testbook 4019', 'L2R-STUDY-Testbook 5466', 'L2R-STUDY-Testbook 3495', 'L2R-STUDY-Testbook 6336',
+  'L2R-STUDY-Testbook 9986', 'L2R-STUDY-Testbook 4911', 'L2R-STUDY-Testbook 8157', 'L2R-STUDY-Testbook 2301', 'L2R-STUDY-Testbook 6026',
+  'L2R-STUDY-Testbook 2925', 'L2R-STUDY-Testbook 6949', 'L2R-STUDY-Testbook 4308', 'L2R-STUDY-Testbook 5922', 'L2R-STUDY-Testbook 2171',
+  'L2R-STUDY-Testbook 4545', 'L2R-STUDY-Testbook 4410', 'L2R-STUDY-Testbook 2707', 'L2R-STUDY-Testbook 5315', 'L2R-STUDY-Testbook 9198',
+  'L2R-STUDY-Testbook 6928', 'L2R-STUDY-Testbook 1084', 'L2R-STUDY-Testbook 5131', 'L2R-STUDY-Testbook 2469', 'L2R-STUDY-Testbook 2414',
+  'L2R-STUDY-Testbook 4936', 'L2R-STUDY-Testbook 8644', 'L2R-STUDY-Testbook 5963', 'L2R-STUDY-Testbook 3880', 'L2R-STUDY-Testbook 7467',
+  'L2R-STUDY-Testbook 9645', 'L2R-STUDY-Testbook 1864', 'L2R-STUDY-Testbook 7441', 'L2R-STUDY-Testbook 2592', 'L2R-STUDY-Testbook 1302',
+  'L2R-STUDY-Testbook 3335', 'L2R-STUDY-Testbook 1469', 'L2R-STUDY-Testbook 8764', 'L2R-STUDY-Testbook 8366', 'L2R-STUDY-Testbook 4297',
+  'L2R-STUDY-Testbook 1527', 'L2R-STUDY-Testbook 9000', 'L2R-STUDY-Testbook 2908', 'L2R-STUDY-Testbook 2057', 'L2R-STUDY-Testbook 5353',
+  'L2R-STUDY-Testbook 5888', 'L2R-STUDY-Testbook 4355', 'L2R-STUDY-Testbook 7433', 'L2R-STUDY-Testbook 5124', 'L2R-STUDY-Testbook 2721',
+  'L2R-STUDY-Testbook 6427', 'L2R-STUDY-Testbook 4340', 'L2R-STUDY-Testbook 6686', 'L2R-STUDY-Testbook 3696', 'L2R-STUDY-Testbook 2755',
+  'L2R-STUDY-Testbook 3563', 'L2R-STUDY-Testbook 8388', 'L2R-STUDY-Testbook 9610', 'L2R-STUDY-Testbook 4671', 'L2R-STUDY-Testbook 1525',
+  'L2R-STUDY-Testbook 4007', 'L2R-STUDY-Testbook 7424', 'L2R-STUDY-Testbook 1472', 'L2R-STUDY-Testbook 5045',
+];
 
 function normalizeAccessKey(raw) {
   return String(raw || '')
     .trim()
     .replace(/^["']+|["']+$/g, '')
     .replace(/\s+/g, ' ')
-    .replace(/^L2R STUDY\s*-\s*/i, 'L2R STUDY - ')
+    .replace(/^L2R\s*-\s*STUDY\s*-\s*TESTBOOK\s*/i, 'L2R-STUDY-TESTBOOK ')
     .toUpperCase();
 }
+
+const VALID_ACCESS_KEYS = new Set(RAW_ACCESS_KEYS.map(normalizeAccessKey));
 
 function signAccessToken(nonce) {
   const sig = crypto.createHmac('sha256', AES_KEY).update(nonce).digest('hex');
@@ -550,8 +594,8 @@ function sendSecJson(req, res, statusCode, payload) {
   });
 }
 
-// 1. Vidyagram Batches List (local data/batches.json first, saves upstream permanently)
-app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
+// 1. Parmar Batches List (local data/batches.json first, saves upstream permanently)
+app.get(['/api/batches', '/api/vd/batches', '/api/parmar/batches'], async (req, res) => {
   try {
     const force = req.query.refresh === '1';
     const library = readLibrary();
@@ -562,7 +606,7 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
 
     let rawBatches = !force ? readBatchesFile() : null;
     if (!rawBatches) {
-      const resp = await fetchJsonWithTimeout(VD_BATCHES_URL, {
+      const resp = await fetchJsonWithTimeout(PARMAR_BATCHES_URL, {
         headers: { Accept: 'application/json' },
       });
       if (resp.ok && Array.isArray(resp.json)) {
@@ -575,7 +619,7 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
 
     const items = normalizeBatchRows([...customRows, ...rawBatches]);
     if (!items.length) {
-      return res.status(502).json({ success: false, error: 'Failed to load Vidyagram batches' });
+      return res.status(502).json({ success: false, error: 'Failed to load Parmar batches' });
     }
     res.setHeader('cache-control', 'no-store');
     return sendSecJson(req, res, 200, { success: true, data: items });
@@ -585,8 +629,17 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
   }
 });
 
-// 2. Vidyagram Folder / Subjects / Classes / PDFs (checks saved data/library.json first, saves on load)
-app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
+function parseSeg(seg) {
+  const s = String(seg || '').trim();
+  const idx = s.indexOf('::');
+  if (idx > 0) {
+    return { id: s.slice(0, idx).trim(), name: s.slice(idx + 2).trim() };
+  }
+  return { id: s, name: s };
+}
+
+// 2. Parmar Subjects / Topics / Lectures (checks saved data/library.json first, saves on load)
+app.get(['/api/vd', '/api/parmar/folder'], requireAccessToken, requireSecSession, async (req, res) => {
   try {
     const courseId = String(req.query.course_id || '').trim();
     if (!courseId) {
@@ -605,6 +658,10 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
     const pathKey = JSON.stringify(pathArr);
     const folderKey = `${courseId}::${pathKey}`;
     const library = readLibrary();
+    const deviceId =
+      String(req.headers['x-device-id'] || req.query.device_id || '').trim() ||
+      library?.keys?.activeDeviceId ||
+      'device-parmar-0000000000000000';
 
     // Custom local course definition
     const customCourse = library.courses && library.courses[courseId];
@@ -615,67 +672,163 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
     }
 
     let payload = !force && library.folders[folderKey] ? library.folders[folderKey] : null;
+    const metaUpdates = [];
+
     if (!payload) {
-      const params = new URLSearchParams({ course_id: courseId });
-      if (pathArr.length) params.set('path', pathKey);
-      const resp = await fetchJsonWithTimeout(
-        `${VD_FOLDER_API}?${params.toString()}`,
-        {
+      let apiPath = '';
+      if (pathArr.length === 0) {
+        apiPath = `/api/parmar/allsubjectfrmlivecourseclass?courseid=${encodeURIComponent(courseId)}&start=-1`;
+      } else if (pathArr.length === 1) {
+        const subjectId = parseSeg(pathArr[0]).id;
+        apiPath = `/api/parmar/alltopicfrmlivecourseclass?courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(subjectId)}&start=-1`;
+      } else {
+        const subjectId = parseSeg(pathArr[0]).id;
+        const topicId = parseSeg(pathArr[1]).id;
+        apiPath = `/api/parmar/livecourseclassbycoursesubtopconceptapiv3?courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(subjectId)}&topicid=${encodeURIComponent(topicId)}&conceptid=0&start=-1`;
+      }
+
+      let resp = await fetchBackend(apiPath, {
+        headers: {
+          Accept: 'application/json',
+          'x-device-id': deviceId,
+        },
+      });
+
+      if (resp.status === 511) {
+        res.setHeader('cache-control', 'no-store');
+        return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+      }
+
+      let decoded = resp.json ? decryptPayload(resp.json) : null;
+      if (
+        pathArr.length >= 2 &&
+        resp.ok &&
+        decoded &&
+        Array.isArray(decoded.data) &&
+        decoded.data.length === 0
+      ) {
+        const fallbackPath = apiPath.replace(/start=-1$/, 'start=0');
+        const fallbackResp = await fetchBackend(fallbackPath, {
           headers: {
             Accept: 'application/json',
-            'User-Agent': 'Mozilla/5.0',
-            Referer: 'https://lbhubrwa.vercel.app/vd',
+            'x-device-id': deviceId,
           },
-        },
-        20000
-      );
-      if (!resp.json) {
+        });
+        if (fallbackResp.ok && fallbackResp.json) {
+          resp = fallbackResp;
+          decoded = decryptPayload(fallbackResp.json);
+        }
+      }
+
+      const apiStatus = Number(decoded?.status ?? decoded?.state ?? resp.status);
+      if (!resp.ok || !decoded || (apiStatus >= 400 && apiStatus < 600)) {
         if (library.folders[folderKey]) {
           payload = library.folders[folderKey];
         } else {
-          return res.status(resp.status || 502).json({ error: 'Invalid folder response' });
+          res.setHeader('cache-control', 'no-store');
+          return res.status(resp.status >= 400 ? resp.status : 502).json(
+            decoded || { error: 'Failed to load Parmar folder content' }
+          );
         }
-      } else if (resp.ok) {
-        payload = resp.json;
+      } else {
+        const rows = Array.isArray(decoded.data) ? decoded.data : [];
+        let node;
+        if (pathArr.length === 0) {
+          const folders = rows
+            .filter((s) => s && (s.subjectid || s.id))
+            .map((s, idx) => ({
+              id: String(s.subjectid || s.id).trim(),
+              name: String(s.subject_name || s.course_name || s.title || s.name || 'Untitled Subject').trim(),
+              image: isHttpUrl(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo)
+                ? String(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo).trim()
+                : '',
+              videos: Number(s.videos_count || s.videos || 0) || 0,
+              pdfs: Number(s.pdfs_count || s.pdfs || 0) || 0,
+              position: Number.isFinite(Number(s.sortingparam)) ? Number(s.sortingparam) : idx,
+            }));
+          node = { path: pathArr, folders, classes: [], pdfs: [] };
+        } else if (pathArr.length === 1) {
+          const folders = rows
+            .filter((t) => t && (t.topicid || t.id))
+            .map((t, idx) => ({
+              id: String(t.topicid || t.id).trim(),
+              name: String(t.topic_name || t.course_name || t.title || t.name || 'Untitled Topic').trim(),
+              image: isHttpUrl(t.topic_logo || t.topicLogo || t.thumbnail || t.image || t.logo)
+                ? String(t.topic_logo || t.topicLogo || t.thumbnail || t.image || t.logo).trim()
+                : '',
+              videos: Number(t.videos_count || t.videos || 0) || 0,
+              pdfs: Number(t.pdfs_count || t.pdfs || 0) || 0,
+              position: Number.isFinite(Number(t.sortingparam)) ? Number(t.sortingparam) : idx,
+            }));
+          node = { path: pathArr, folders, classes: [], pdfs: [] };
+        } else {
+          const classes = [];
+          const pdfs = [];
+          rows.forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const cid = String(item.id || item.lectureid || item.classId || item._id || '').trim();
+            if (!cid) return;
+            const realCourseId = String(item.course_id || courseId).trim() || courseId;
+            const ytFlag = Number(item.ytFlag ?? item.ytflag ?? 0) || 0;
+            const folderWise = Number(item.folder_wise_course ?? 0) || 0;
+            metaUpdates.push({ cid, realCourseId, ytFlag, folderWise });
+
+            const thumb = isHttpUrl(item.thumbnail) ? String(item.thumbnail).trim() : '';
+            const isPdf =
+              String(item.material_type || item.type || '').toUpperCase() === 'PDF' ||
+              thumb.includes('pdfthumbnail');
+            const title = String(
+              item.Title || item.title || item.lecture_name || item.topic_name || item.name || (isPdf ? 'Untitled PDF' : 'Untitled Lecture')
+            ).trim();
+            const dateStr = String(
+              item.date_and_time || item.start_date || item.StartDate || item.date || item.teacherName || ''
+            ).trim();
+
+            if (isPdf) {
+              const directPdfUrl = extractPdfUrl(item);
+              pdfs.push({
+                id: cid,
+                _id: cid,
+                title,
+                course_id: realCourseId,
+                ytFlag,
+                folder_wise_course: folderWise,
+                teacherName: dateStr,
+                url: directPdfUrl,
+                position: idx,
+              });
+            } else {
+              classes.push({
+                classId: cid,
+                _id: cid,
+                courseClassId: cid,
+                course_id: realCourseId,
+                ytFlag,
+                folder_wise_course: folderWise,
+                title,
+                teacherName: dateStr,
+                duration: Number(item.duration) || 0,
+                isLive: String(item.live_status || '') === '1' || item.isLive === true,
+                image: thumb,
+                classPdf: [],
+                position: idx,
+              });
+            }
+          });
+          node = { path: pathArr, folders: [], classes, pdfs };
+        }
+
+        payload = { state: 200, msg: 'Parmar content loaded', data: node };
         const toStore = structuredClone(payload);
         mutateLibrary((lib) => {
           lib.folders[folderKey] = toStore;
-          const node = toStore && toStore.data ? toStore.data : toStore;
-          if (node && Array.isArray(node.classes)) {
-            for (const c of node.classes) {
-              if (!c || typeof c !== 'object') continue;
-              const cid = String(c.classId || c._id || c.courseClassId || '').trim();
-              if (cid && hasPlayableMedia(c)) {
-                const cleanClass = { ...sanitizeSharedRecord(c), savedAt: new Date().toISOString() };
-                lib.classes[`${courseId}::${cid}`] = cleanClass;
-                lib.classes[cid] = cleanClass;
-              }
-              for (const p of Array.isArray(c.classPdf) ? c.classPdf : []) {
-                const pid = p && String(p.id || p._id || '').trim();
-                const pUrl = p ? extractPdfUrl(p) : '';
-                if (pid && /^https?:\/\//i.test(pUrl)) {
-                  const cleanPdf = { ...sanitizeSharedRecord(p), savedAt: new Date().toISOString() };
-                  lib.pdfs[`${courseId}::${pid}`] = cleanPdf;
-                  lib.pdfs[pid] = cleanPdf;
-                }
-              }
-            }
-          }
-          if (node && Array.isArray(node.pdfs)) {
-            for (const p of node.pdfs) {
-              const pid = p && String(p.id || p._id || '').trim();
-              const pUrl = p ? extractPdfUrl(p) : '';
-              if (pid && /^https?:\/\//i.test(pUrl)) {
-                const cleanPdf = { ...sanitizeSharedRecord(p), savedAt: new Date().toISOString() };
-                lib.pdfs[`${courseId}::${pid}`] = cleanPdf;
-                lib.pdfs[pid] = cleanPdf;
-              }
-            }
+          if (!lib.meta || typeof lib.meta !== 'object') lib.meta = {};
+          for (const m of metaUpdates) {
+            const entry = { realCourseId: m.realCourseId, ytFlag: m.ytFlag, folderWise: m.folderWise };
+            lib.meta[`${courseId}::${m.cid}`] = entry;
+            lib.meta[m.cid] = entry;
           }
         });
-      } else {
-        res.setHeader('cache-control', 'no-store');
-        return res.status(resp.status).json(resp.json);
       }
     }
 
@@ -692,7 +845,7 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
               const pid = p && String(p.id || p._id || '').trim();
               const savedPdf = library.pdfs[`${courseId}::${pid}`] || library.pdfs[pid];
               const pdfUrl = savedPdf ? extractPdfUrl(savedPdf) : '';
-              return /^https?:\/\//i.test(pdfUrl) ? { ...p, url: pdfUrl } : p;
+              return isHttpUrl(pdfUrl) ? { ...p, url: pdfUrl } : p;
             })
           : c.classPdf;
         if (savedClass && hasPlayableMedia(savedClass)) {
@@ -710,7 +863,7 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
         const pid = p && String(p.id || p._id || '').trim();
         const savedPdf = library.pdfs[`${courseId}::${pid}`] || library.pdfs[pid];
         const pdfUrl = savedPdf ? extractPdfUrl(savedPdf) : '';
-        return /^https?:\/\//i.test(pdfUrl) ? { ...p, url: pdfUrl } : p;
+        return isHttpUrl(pdfUrl) ? { ...p, url: pdfUrl } : p;
       });
     }
 
@@ -815,7 +968,7 @@ app.post('/api/vd/key/verify', async (req, res) => {
   }
 });
 
-// 4. Class Video Details & PDF Details (checks saved JSON first; uses verified session & saves permanently)
+// 4. Parmar Video & PDF Details (checks saved JSON first; uses verified session & saves permanently)
 app.get('/api/vd/:courseId/classes/:classId', requireAccessToken, requireSecSession, async (req, res) => {
   try {
     const { courseId, classId } = req.params;
@@ -831,9 +984,20 @@ app.get('/api/vd/:courseId/classes/:classId', requireAccessToken, requireSecSess
       }
     }
 
+    const meta = library.meta?.[cacheKey] || library.meta?.[classId] || {};
+    const realCourseId = String(req.query.real_course_id || meta.realCourseId || courseId).trim() || courseId;
+    const ytflag = String(req.query.ytflag ?? meta.ytFlag ?? '0').trim();
+    const folderWise = String(req.query.folder_wise_course ?? meta.folderWise ?? '0').trim();
+    const qs = new URLSearchParams({
+      course_id: realCourseId,
+      video_id: classId,
+      ytflag,
+      folder_wise_course: folderWise,
+    });
+
     const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
     const resp = await fetchBackendWithVerifiedSession(
-      `/api/vd/${encodeURIComponent(courseId)}/classes/${encodeURIComponent(classId)}`,
+      `/api/parmar/video-details?${qs.toString()}`,
       deviceId,
       library
     );
@@ -858,7 +1022,7 @@ app.get('/api/vd/:courseId/classes/:classId', requireAccessToken, requireSecSess
         for (const p of attached) {
           const pid = p && String(p.id || p._id || '').trim();
           const pUrl = p ? extractPdfUrl(p) : '';
-          if (pid && /^https?:\/\//i.test(pUrl)) {
+          if (pid && isHttpUrl(pUrl)) {
             const pdfRecord = { ...p, savedAt: record.savedAt };
             lib.pdfs[`${courseId}::${pid}`] = pdfRecord;
             lib.pdfs[pid] = pdfRecord;
@@ -883,15 +1047,26 @@ app.get('/api/vd/:courseId/pdfs/:pdfId', requireAccessToken, requireSecSession, 
     if (!force) {
       const saved = library.pdfs[cacheKey] || library.pdfs[pdfId];
       const savedUrl = saved ? extractPdfUrl(saved) : '';
-      if (/^https?:\/\//i.test(savedUrl)) {
+      if (isHttpUrl(savedUrl)) {
         res.setHeader('cache-control', 'no-store');
         return sendSecJson(req, res, 200, { data: saved, _cached: true });
       }
     }
 
+    const meta = library.meta?.[cacheKey] || library.meta?.[pdfId] || {};
+    const realCourseId = String(req.query.real_course_id || meta.realCourseId || courseId).trim() || courseId;
+    const ytflag = String(req.query.ytflag ?? meta.ytFlag ?? '0').trim();
+    const folderWise = String(req.query.folder_wise_course ?? meta.folderWise ?? '0').trim();
+    const qs = new URLSearchParams({
+      course_id: realCourseId,
+      video_id: pdfId,
+      ytflag,
+      folder_wise_course: folderWise,
+    });
+
     const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
     const resp = await fetchBackendWithVerifiedSession(
-      `/api/vd/${encodeURIComponent(courseId)}/pdfs/${encodeURIComponent(pdfId)}`,
+      `/api/parmar/video-details?${qs.toString()}`,
       deviceId,
       library
     );
@@ -905,7 +1080,7 @@ app.get('/api/vd/:courseId/pdfs/:pdfId', requireAccessToken, requireSecSession, 
     const data = decryptPayload(resp.json);
     const item = extractClassMediaItem(data);
     const pdfUrl = item ? extractPdfUrl(item) : '';
-    if (resp.ok && item && /^https?:\/\//i.test(pdfUrl)) {
+    if (resp.ok && item && isHttpUrl(pdfUrl)) {
       const record = { ...sanitizeSharedRecord(item), savedAt: new Date().toISOString() };
       await mutateLibrary((lib) => {
         lib.pdfs[cacheKey] = record;

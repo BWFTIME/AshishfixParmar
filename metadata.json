@@ -1,6 +1,6 @@
 {
   "name": "L2R STUDY",
-  "description": "L2R STUDY batches, lectures and notes",
+  "description": "L2R STUDY Parmar batches, lectures and notes",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
